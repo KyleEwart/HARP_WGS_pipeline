@@ -36,7 +36,7 @@ Perform SNP calling with freebayes. To enable comparison of heterozygote sites, 
 `4.SNP-calling.sh`  
 
 
-***Step 5. Characterise repeat regions***  
+***Step 5. Characterising repeat regions***  
 
 Generating a repeat database then charactering repeats in the genome (as a BED file):  
 - *Characterise repeats* --> first a repeat database is generated, and repeat regions in the genome are subsequently modelled.  
@@ -47,9 +47,10 @@ Generating a repeat database then charactering repeats in the genome (as a BED f
 `5.2.masking-repeats.sh`  
 
 
-***Step 6. Comparing heterozygotes in a VCF and gVCF***
+***Step 6. Comparing heterozygotes across the VCF and gVCF files***
 
 Stringent filtering is applied to both the VCF and gVCF files to be compared the variant files. Heterozygous sites in the VCF are extracted and searched within the gVCF file. Compared SNPs found in repeat regions (characterised above) are removed. Only SNPs 500 kb from each scaffold ends are retained.  
+
 The BED file containing the characterised repeat regions, along with the BED file excluding the terminal 500 kb of each scaffold, are located in the ‘other’ directory.
 
 *Script:*  
