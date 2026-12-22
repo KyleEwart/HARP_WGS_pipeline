@@ -39,3 +39,10 @@ conda activate freebayes
 freebayes --min-coverage 8 --min-mapping-quality 40 --ploidy 2 --strict-vcf -f ${genome} \
 	--report-monomorphic --targets ${target_SNPs} \
 	${bam_dir}/${bam_basename_offspring}.bam > offspring.raw.vcf
+
+## If running parallel version
+# Split the genome into 100 kb regions, so freebayes-parallel can call them in parallel
+#fasta_generate_regions.py ${genome}.fai 100000 > regions.txt
+#freebayes-parallel regions.txt ${threads} --min-coverage 8 --min-mapping-quality 40 --ploidy 2 --strict-vcf -f ${genome} \
+#	--report-monomorphic --targets ${target_SNPs} \
+#	${bam_dir}/${bam_basename_offspring}.bam > offspring.raw.vcf

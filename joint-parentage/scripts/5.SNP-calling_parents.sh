@@ -39,15 +39,16 @@ if [ ! -f "${genome}.fai" ]; then
 	samtools faidx ${genome}
 fi
 
-# Split the genome into 100 kb regions, so freebayes-parallel can call them in parallel
-fasta_generate_regions.py ${genome}.fai 100000 > regions.txt
 
 # Joint SNP calling of the two alleged parents (one VCF, with a genotype for each parent at every variable site).
 # The offspring is not included, so it can't influence the parental genotype calls.
 # Avoiding joint calling all 3 removes the chance of the joint calling genotype priors (such as HWE assumptions and use of a QUAL across all samples), therefore the the offspring genotyped blind.
-freebayes-parallel regions.txt ${threads} --min-coverage 8 --min-alternate-fraction 0.1 --ploidy 2 --strict-vcf -f ${genome} \
+freebayes --min-coverage 8 --min-alternate-fraction 0.1 --ploidy 2 --strict-vcf -f ${genome} \
 	${bam_dir}/${bam_basename_parent1}.bam ${bam_dir}/${bam_basename_parent2}.bam > parents.raw.vcf
-# If not using parallel version
-#freebayes --min-coverage 8 --min-alternate-fraction 0.1 --ploidy 2 --strict-vcf -f ${genome} \
+
+## If running parallel version
+# Split the genome into 100 kb regions, so freebayes-parallel can call them in parallel
+#fasta_generate_regions.py ${genome}.fai 100000 > regions.txt
+#freebayes-parallel regions.txt ${threads} --min-coverage 8 --min-alternate-fraction 0.1 --ploidy 2 --strict-vcf -f ${genome} \
 #	${bam_dir}/${bam_basename_parent1}.bam ${bam_dir}/${bam_basename_parent2}.bam > parents.raw.vcf
 
