@@ -13,5 +13,5 @@
 . /etc/profile.d/modules.sh
 
 # Subsampling
-zcat file_1.fastq.gz | head -n 660000000 | gzip > file-subsampled_1.fastq.gz
-zcat file_2.fastq.gz | head -n 660000000 | gzip > file-subsampled_2.fastq.gz
+zcat ERR3078019_1.fastq.gz | head -n 660000000 | gzip > ERR3078019_subsampled-10x_1.fastq.gz
+zcat ERR3078019_2.fastq.gz | head -n 660000000 | gzip > ERR3078019_subsampled-10x_2.fastq.gz
